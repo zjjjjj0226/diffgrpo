@@ -1,0 +1,33 @@
+# Replace every /path/to entry before running.
+pretrained_path: /path/to/stable-diffusion-3.5-medium
+stage1_lora_path: /path/to/stage1/checkpoint
+stage2_lora_path: /path/to/stage2/checkpoint
+stage3_lora_path: /path/to/fewstepgrpo_mix/checkpoint/generator_ema.pt
+
+prompt_file: fewsteprl-sd35-main/dataset/pickscore/test.txt
+output_root: outputs/fewsteprl_reseed
+
+image_resolution: 1024
+text_max_sequence_length: 128
+num_steps: 4
+flowmap_gate_value: 0.25
+flowmap_deltatime_type: r
+dtype: bf16
+
+# ReSeed fitting
+train_seed: 42
+batch_size: 1
+max_steps: 2000
+learning_rate: 0.001
+teacher_micro_steps: 7
+teacher_guidance_scale: 4.5
+teacher_cfg_threshold: 0.96
+save_every: 250
+log_every: 10
+block_start: 0
+block_end: 23
+
+# Paired evaluation
+max_prompts: 4
+seeds: [2026081900, 2026081901, 2026081902, 2026081903]
+
